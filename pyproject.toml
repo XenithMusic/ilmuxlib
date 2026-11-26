@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ilmuxlib"
+version = "1a.dev1"
+authors = [
+    {name = "cookiiq", email = "xenith.contact.mail@gmail.com"}
+]
+description = "ilmuxlib (InLine MUltipleXer LIBrary) allows you to multiplex a TUI interface inline into the terminal without hiding other content."
+keywords = [
+    "mux","multiplex","multiplexer","tui","ui","curses","terminal","console","split","pane","panes"
+    "ansi","terminal-ui","window","windows"
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Environment :: Console :: Curses",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: User Interfaces",
+    "Topic :: Terminals",
+]
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = "COPYING"
+
+requires-python = ">= 3.12"
+
+[project.urls]
+Repository = "https://github.com/XenithMusic/ilmuxlib.git"
+Issues = "https://github.com/XenithMusic/ilmuxlib/issues"

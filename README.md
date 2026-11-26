@@ -1,0 +1,2 @@
+# ilmuxlib
+ilmuxlib (InLine MUltipleXer LIBrary) is a python library which allows your program to create an area within the terminal treated like a curses TUI application, without actually controlling the whole terminal.
