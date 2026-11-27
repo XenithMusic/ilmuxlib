@@ -57,6 +57,7 @@ class DefaultFramer(Framer):
 class Region:
     """
     Regions contain the buffer to be drawn on screen.
+    Alternatively, they may contain more regions.
 
     Invariants:
     - height >= 1
@@ -80,12 +81,25 @@ class Region:
     """Whether or not the width has been set."""
     framer:Framer = None
     """The Framer instance used to create frames for this region."""
-    def __init__(self,height=-1,frame:str|Framer=None):
+    hsplit:bool = False
+    """If True, splits will be arranged horizontally."""
+    subs:list = []
+    """A list of the splits"""
+    offx:int = 0
+    offy:int = 0
+    widthfactor:float = 1
+    widthfloor:bool = False
+    def __init__(self,height=-1,frame:str|Framer=None,subframes:list=[],offx:int=0,offy:int=0,widthfactor:float=1,widthfloor:bool=False):
         self.height = height
         self.width = 0
         self.update_buffer()
         self.check_invariants()
         self.framer = frame
+        self.subs = subframes
+        self.offx = offx
+        self.offy = offy
+        self.widthfactor = widthfactor
+        self.widthfloor = widthfloor
     def check_invariants(self):
         invariantAssert(self.height >= 1)
         invariantAssert(not self.present or self.width >= 1)
@@ -105,7 +119,8 @@ class Region:
         # print(_o.out is _o.sys.stdout)
         cpl(self.height)
         for y in range(self.height):
-            write(self.getLn(y,True,True))
+            ln = self.getLn(y,True,True)
+            write(" "*self.offx,ln[:-self.offx])
             # print(self.getLn(y))
             cnl()
     def fmtCh(self,cell):
